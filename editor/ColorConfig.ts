@@ -2860,6 +2860,7 @@ export class ColorConfig {
 "ultrabox dark": `
 :root {
 /*--mod-title: #CCCCCC;*/
+--mod-title: #FF8EC5;
 --loop-accent: #CCCCCC;
 --playhead: #CCCCCC;
 /*--primary-text: #CCCCCC;
