@@ -4,10 +4,22 @@
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<meta name="theme-color" content="#CCCCCC"/>
-	<meta property="og:image" content="/icon_maskable_192.png" />
-	<meta name="description" content="UltraBox is a mod of BeepBox that aims to combine every other beepmod into one." />
     <title>UltraBox Credits</title>
+    <meta name="application-name" content="UltraBox" />
+    <meta name="apple-mobile-web-app-title" content="UltraBox">
+    <meta name="description" content="UltraBox is a mod of BeepBox that aims to combine every other beepmod into one." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#CCCCCC" />
+    <meta name="msapplication-TileColor" content="#CCCCCC" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:image" content="/icon_maskable_192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icon_32.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link href="https://fonts.googleapis.com/css?family=B612" rel="stylesheet" media="none" onload="if (this.media != 'all') this.media='all';" /> <!-- this is a trick to load CSS asynchronously. -->
     <style type="text/css">
 
         html {
@@ -53,6 +65,22 @@
 
         a {
             color: var(--link-accent, #98f);
+        }
+
+        a:hover {
+            color: var(--link-accent, #98f);
+        }
+
+        @media (min-width: 1100px) {
+            body {
+                width: 1100px;
+                align-items: start;
+                align-content: start;
+            }
+            h2 {
+                border-left: white solid 4px;
+                padding-left: 8px;
+            }
         }
     </style>
   </body>
