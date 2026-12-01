@@ -639,6 +639,7 @@ export class PreferencesPrompt implements Prompt {
     private _confirm = (): void => {
 		this._doc.prefs.showFifth = this._showFifth.checked;
 		this._doc.prefs.frostedGlassBackground = this._frostedGlassBackground.checked;
+		this._doc.prefs.notesFlashWhenPlayed = this._notesFlashWhenPlayed.checked;
 		this._doc.prefs.showChannels = this._showChannels.checked;
 		this._doc.prefs.showInstrumentScrollbars = this._showInstrumentScrollbars.checked;
 		this._doc.prefs.instrumentCopyPaste = this._instrumentCopyPaste.checked;
