@@ -6,7 +6,10 @@ export class MediaSessionIntegration {
     public _onMediaSessionSeekBackward: () => void;
     public _onMediaSessionSeekForward: () => void;
     public _onMediaSessionSeekTo: () => void;
+    private readonly _isMediaSessionAvailable: boolean = ("mediaSession" in navigator) && typeof MediaMetadata !== "undefined";
     constructor() {
+        if (!this._isMediaSessionAvailable) return;
+
         this.audioTag.src = "silence.mp3";
         this.audioTag.loop = true;
         document.body.appendChild(this.audioTag);
@@ -52,14 +55,20 @@ export class MediaSessionIntegration {
     }
 
     public playMediaSession(): void {
-        this.audioTag.play();
-        navigator.mediaSession.playbackState = "playing";
+        if (this._isMediaSessionAvailable) {
+            this.audioTag.play();
+            navigator.mediaSession.playbackState = "playing";
+        }
     }
     public pauseMediaSession(): void {
-        this.audioTag.pause();
-        navigator.mediaSession.playbackState = "paused";
+        if (this._isMediaSessionAvailable) {
+            this.audioTag.pause();
+            navigator.mediaSession.playbackState = "paused";
+        }
     }
     public updateMediaSessionTitle(newTitle: string | undefined): void {
-        if (navigator.mediaSession.metadata != null && newTitle != undefined) navigator.mediaSession.metadata.title = newTitle;
+        if (this._isMediaSessionAvailable) {
+            if (navigator.mediaSession.metadata != null && newTitle != undefined) navigator.mediaSession.metadata.title = newTitle;
+        }
     }
 }
